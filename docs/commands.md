@@ -35,6 +35,29 @@ gc -f feature/login       # reset to the remote's version
 
 > zapsh's `gc` replaces oh-my-zsh's `gc` (`git commit --verbose`). Use `git commit -v` or another alias for that.
 
+## `gunwt`: turn a worktree's branch into a normal branch
+
+```bash
+gunwt [branch]
+```
+
+Checks the branch out in the main checkout, removes its worktree, and `cd`s you to the main checkout. The branch
+defaults to the one in the worktree you're in. Commits and upstream tracking are untouched.
+
+It changes nothing and tells you why if:
+
+- the worktree has uncommitted or untracked changes
+- the worktree is locked (`git worktree lock`), since something may be using it
+- the main checkout can't switch to the branch, for example because its uncommitted changes conflict
+
+```bash
+gunwt                 # from inside the worktree
+gunwt feature/login   # from anywhere in the repository
+```
+
+> Files ignored by `.gitignore` (such as `.env` and `node_modules`) are deleted with the worktree without a warning.
+> Copy any you need first.
+
 ## `gbprune`: delete merged branches, worktrees included
 
 ```bash

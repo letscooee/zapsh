@@ -44,6 +44,13 @@ gc() {
     dir=$("$ZAPSH_DIR/libexec/git-checkout.sh" "$@" 3>&1 1>&2) || return
     [[ -z $dir ]] || cd "$dir"
 }
+## Turn a worktree's branch into a normal one: check it out in the main checkout and remove the worktree
+# A function, not an alias, so it can cd out of the worktree it removes
+gunwt() {
+    local dir
+    dir=$("$ZAPSH_DIR/libexec/git-unworktree.sh" "$@" 3>&1 1>&2) || return
+    [[ -z $dir ]] || cd "$dir"
+}
 
 # Remote operation related
 alias gpush='$ZAPSH_DIR/libexec/git-push-pull.sh push'

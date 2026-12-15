@@ -55,8 +55,9 @@ Set `WORK_DIRECTORY` to the folder holding all your git repositories. Database d
 | `bin/` | Commands added to your `PATH` |
 | `libexec/` | Helper scripts called by aliases, not meant to be run directly |
 | `docs/` | Usage docs for the commands |
+| `tests/` | Self-checks, each run directly (`tests/git-unworktree.sh`) |
 
-Run `all` to print every alias. See [docs/commands.md](docs/commands.md) for the commands that do more than one thing (`gc`, `gbprune`, `gpush`, `sqld` and others).
+Run `all` to print every alias. See [docs/commands.md](docs/commands.md) for the commands that do more than one thing (`gc`, `gunwt`, `gbprune`, `gpush`, `sqld` and others).
 
 ## Releasing
 
