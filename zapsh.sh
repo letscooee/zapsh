@@ -20,9 +20,10 @@ case ":$PATH:" in
     *) export PATH="$ZAPSH_DIR/bin:$PATH" ;;
 esac
 
-# Load every alias file; mac.sh only on macOS
+# Load every alias file; mac.sh only on macOS and linux.sh only on Linux
 for _zapsh_file in "$ZAPSH_DIR"/aliases/*.sh; do
     [[ $_zapsh_file == */mac.sh && $OSTYPE != darwin* ]] && continue
+    [[ $_zapsh_file == */linux.sh && $OSTYPE != linux* ]] && continue
     . "$_zapsh_file"
 done
 unset _zapsh_file
